@@ -20,7 +20,7 @@
 
 > "This is the Parcel Covenant Registry for Marin County. Every dot on this map is a parcel. Blue means there are active covenants on record. Amber means something has been flagged for administrative review."
 
-**Click:** The `ⓘ` icon next to "Public Registry" in the top-right header.
+**Click:** The `ⓘ` icon in the top-right header.
 
 > "The records in this system are cryptographically secured — once something is written, not even the county can alter it. That's what gives this its legal weight."
 
