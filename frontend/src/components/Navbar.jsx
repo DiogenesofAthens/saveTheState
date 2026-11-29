@@ -45,9 +45,7 @@ export default function Navbar({ demoMode, onToggleDemoMode, demoStep, filterPan
           Browse All
         </button>
         <div className="flex items-center gap-1.5 text-blue-200">
-          <span className="text-xs">Marin County, CA</span>
-          <span className="text-blue-400">·</span>
-          <span className="text-xs">Public Registry</span>
+          <span className="text-xs">Prototype; not affiliated with Marin County</span>
 
           <button
             onClick={() => setShowBlockchainInfo(!showBlockchainInfo)}
