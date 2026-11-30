@@ -19,7 +19,7 @@ export default function Navbar({ demoMode, onToggleDemoMode, demoStep, filterPan
   const [showBlockchainInfo, setShowBlockchainInfo] = useState(false);
 
   return (
-    <header className="bg-[#1B2A4A] text-white px-6 py-3 flex items-center justify-between z-50 shadow-md flex-shrink-0">
+    <header className="bg-[#1B2A4A] text-white px-4 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 z-50 shadow-md flex-shrink-0">
       <div className="flex items-center gap-3">
         <SealIcon />
         <div>
@@ -32,7 +32,9 @@ export default function Navbar({ demoMode, onToggleDemoMode, demoStep, filterPan
         </div>
       </div>
 
-      <div className="flex items-center gap-5 text-sm">
+      {/* Phones: the controls take a second row and the disclaimer a third,
+          so nothing runs off screen. Wider screens keep one row. */}
+      <div className="flex flex-wrap items-center justify-between sm:justify-end gap-x-5 gap-y-1.5 w-full sm:w-auto sm:ml-auto text-sm">
         <button
           onClick={onToggleFilterPanel}
           className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors ${
@@ -44,7 +46,7 @@ export default function Navbar({ demoMode, onToggleDemoMode, demoStep, filterPan
           <SlidersHorizontal size={13} />
           Browse All
         </button>
-        <div className="flex items-center gap-1.5 text-blue-200">
+        <div className="flex items-center justify-end gap-1.5 text-blue-200 order-last w-full sm:order-none sm:w-auto">
           <span className="text-xs">Prototype; not affiliated with Marin County</span>
 
           <button
