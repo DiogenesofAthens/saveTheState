@@ -24,7 +24,7 @@ export default function Navbar({ demoMode, onToggleDemoMode, demoStep, filterPan
         <SealIcon />
         <div>
           <div className="font-semibold text-base tracking-wide leading-tight">
-            Sovereign District
+            Save the State
           </div>
           <div className="text-[11px] text-blue-200 tracking-widest uppercase leading-tight">
             Parcel Covenant Registry
@@ -60,13 +60,13 @@ export default function Navbar({ demoMode, onToggleDemoMode, demoStep, filterPan
                 className="absolute right-0 top-6 bg-white text-gray-700 rounded-lg shadow-xl p-3 w-72 text-left text-xs leading-relaxed z-50"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="font-semibold text-gray-900 mb-1">Cryptographically Secured Records</div>
+                <div className="font-semibold text-gray-900 mb-1">How records are kept</div>
                 <p>
-                  Each covenant recorded in this registry is anchored to a
+                  This registry is built to record each covenant on a
                   public <span className="font-medium text-[#1B2A4A]">blockchain</span>,
-                  making it cryptographically secured and tamper-proof. Once
-                  recorded, no party — including the county — can alter or
-                  delete a covenant record. The original entry is permanent.
+                  so no one, the county included, can alter or delete it once
+                  it's recorded. In this demo, records are kept in a database;
+                  the blockchain isn't connected.
                 </p>
               </div>
             )}

@@ -487,7 +487,7 @@ function SuccessView({ result, onClose }) {
         </div>
         <h3 className="font-semibold text-gray-900 text-lg">Submission Recorded</h3>
         <p className="text-sm text-gray-500 mt-1">
-          The approved covenant is now permanently secured and publicly verifiable.
+          The approved covenant is now in the registry. In this demo, it's kept in a database.
         </p>
       </div>
 

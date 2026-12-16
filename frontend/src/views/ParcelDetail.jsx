@@ -144,7 +144,7 @@ export default function ParcelDetail({
             <span className="font-medium">View Audit Trail</span>
           </div>
           <div className="flex items-center gap-1 text-gray-400 group-hover:text-[#4A6FA5] text-xs">
-            Tamper-proof history
+            Full history
             <ChevronRight size={12} />
           </div>
         </button>

@@ -1,4 +1,4 @@
-# Sovereign District — Demo Script
+# Save the State — Demo Script
 
 **URL:** https://save-the-state.vercel.app
 **Time:** ~10 minutes
@@ -136,9 +136,9 @@ Point at the **blue notice box** at the bottom of the form.
 
 Still on the same parcel panel.
 
-**Click:** **"View Audit Trail"** — the full-width button at the very bottom of the panel, with a clock icon and "Tamper-proof history" label on the right.
+**Click:** **"View Audit Trail"** — the full-width button at the very bottom of the panel, with a clock icon and "Full history" label on the right.
 
-**What they see:** Panel header changes to "Immutable Audit Trail." In the top-right of the header, next to the close button, there is a small **"Export PDF"** button (download icon). Below the header: a blue shield notice reads *"Every entry below is sourced directly from the cryptographic record."* Below that, a vertical timeline.
+**What they see:** Panel header changes to "Audit Trail." In the top-right of the header, next to the close button, there is a small **"Export PDF"** button (download icon). Below the header: a blue shield notice reads *"In this demo, these entries are kept in a database, and the block numbers and transaction hashes are sample values."* Below that, a vertical timeline.
 
 > "This is the complete, uneditable history of this parcel — going back to when it was first registered. Every covenant added, every deactivation, block number and timestamp for each."
 
@@ -148,7 +148,7 @@ Point at the timeline entries.
 
 **Click:** **"Export PDF"** (top-right of the Audit Trail header).
 
-**What they see:** A PDF downloads immediately. Open it. It has a branded navy header — "Sovereign District / Parcel Covenant Registry" — the APN and address, on-chain verification status, every covenant with its hash and block reference, the full audit trail, and a footer noting the on-chain record is authoritative.
+**What they see:** A PDF downloads immediately. Open it. It has a branded navy header — "Save the State / Parcel Covenant Registry" — the APN and address, its record status ("Registry Record (off-chain)" in this demo), every covenant with its hash and block reference, the full audit trail, and a footer noting it is a prototype built to record covenants on a public blockchain.
 
 > "This is the artifact you hand to a title company or an attorney. Generated directly from the registry — no copy-paste, no manual formatting, no chance of error."
 

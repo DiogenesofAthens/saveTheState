@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# deploy-basesepolia.sh — One-shot Base Sepolia deployment for Sovereign District
+# deploy-basesepolia.sh — One-shot Base Sepolia deployment for Save the State
 #
 # What this does:
 #   1. Validates required env vars
@@ -36,7 +36,7 @@ die()     { echo -e "${RED}[error]${NC} $*" >&2; exit 1; }
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "  Sovereign District — Base Sepolia Deployment"
+echo "  Save the State — Base Sepolia Deployment"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 

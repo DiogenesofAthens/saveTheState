@@ -1,6 +1,6 @@
-# Sovereign District — Parcel Covenant Registry
+# Save the State — Parcel Covenant Registry
 
-A full-stack proof-of-concept demonstrating a cryptographically secured land covenant registry for county government. Parcel records and covenants are permanently anchored to a distributed ledger, making them tamper-proof and publicly verifiable without relying on any central authority.
+A full-stack proof-of-concept land covenant registry for county government. It is built to record parcels and covenants on a blockchain, so no one can alter them and anyone can check them without a central authority. The live demo at https://save-the-state.vercel.app doesn't connect to the blockchain; its records are kept in a database.
 
 ---
 
@@ -10,7 +10,7 @@ This system provides:
 
 - A **web-based registry** of 50 Marin County, CA parcels with associated land-use covenants
 - An **interactive map** showing parcel status at a glance
-- A **permanent, immutable audit trail** for every change to every record
+- An **audit trail** for every change to every record
 - A **self-guided demo mode** for county officials
 
 ---
@@ -144,7 +144,7 @@ npm start
 
 You should see:
 ```
-Sovereign District API running on http://localhost:3001
+Save the State API running on http://localhost:3001
 Chain connected: true
 ```
 
@@ -256,7 +256,7 @@ No. Everything runs on your local computer. The test network, database, API serv
 No. The map tiles load from OpenStreetMap (an open public service) and Google Fonts loads the Inter typeface. All parcel and covenant data stays on your machine.
 
 **Q: What does "cryptographically secured" mean?**
-Every covenant is run through a mathematical function that produces a unique fingerprint (hash). If anyone tries to alter the record — even by one character — the fingerprint changes, immediately revealing the tampering. The record also lives in a distributed ledger, meaning no single party controls it.
+Every covenant is run through a mathematical function that produces a unique fingerprint (hash). If anyone tries to alter the record — even by one character — the fingerprint changes, immediately revealing the tampering. The system is also built to record it on a blockchain, which no single party controls.
 
 **Q: Can a covenant be deleted?**
 No. This is the core value proposition. Covenants can be *deactivated* (marked as no longer in force), but the original record — including who recorded it and when — is permanently preserved in the audit trail. This creates an unalterable chain of custody.
@@ -268,4 +268,4 @@ In this prototype, the registry owner account (the county) can add covenants fro
 
 ## Support
 
-For technical support during the evaluation period, contact the Sovereign District team. For issues with Node.js installation, refer to [nodejs.org/en/download](https://nodejs.org/en/download/).
+For technical support during the evaluation period, contact the Save the State team. For issues with Node.js installation, refer to [nodejs.org/en/download](https://nodejs.org/en/download/).

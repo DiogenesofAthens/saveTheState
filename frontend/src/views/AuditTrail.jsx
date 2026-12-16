@@ -231,7 +231,7 @@ export default function AuditTrail({ parcel, onBack, onClose }) {
             </button>
             <div>
               <div className="text-blue-200 text-[10px] font-medium tracking-widest uppercase">
-                Immutable Audit Trail
+                Audit Trail
               </div>
               <div className="text-white font-semibold">{parcel.apn}</div>
             </div>
@@ -257,8 +257,8 @@ export default function AuditTrail({ parcel, onBack, onClose }) {
       <div className="px-5 py-3 border-b border-gray-100 bg-gray-50 flex items-start gap-2 flex-shrink-0">
         <Shield size={13} className="text-[#4A6FA5] mt-0.5 flex-shrink-0" />
         <p className="text-xs text-gray-600 leading-relaxed">
-          Every entry below is sourced directly from the cryptographic record and cannot
-          be modified or removed. This is the authoritative history for{" "}
+          In this demo, these entries are kept in a database, and the block numbers and
+          transaction hashes are sample values. This is the history for{" "}
           <span className="font-medium">{parcel.address}</span>.
         </p>
       </div>

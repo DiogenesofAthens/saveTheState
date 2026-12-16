@@ -11,7 +11,7 @@ async function start() {
   await db.init();
   await chain.init();
   app.listen(PORT, () => {
-    console.log(`\nSovereign District API running on http://localhost:${PORT}`);
+    console.log(`\nSave the State API running on http://localhost:${PORT}`);
     console.log(`Chain connected: ${chain.isConnected()}`);
     console.log(`Database: ${process.env.DATABASE_URL ? "Neon (Postgres)" : "SQLite (local)"}`);
   });

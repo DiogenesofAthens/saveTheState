@@ -22,7 +22,7 @@ const STEPS = [
     icon: FileText,
     title: "Review existing covenants",
     description:
-      "The detail panel shows all recorded covenants — with type, legal summary, date, and cryptographic verification hash. Each record is permanent.",
+      "The detail panel shows all recorded covenants — with type, legal summary, date, and cryptographic verification hash.",
     position: "right",
   },
   {
@@ -38,7 +38,7 @@ const STEPS = [
     icon: Clock,
     title: "View the audit trail",
     description:
-      "Click 'Audit Trail' to see the complete, tamper-proof history of every change to this parcel — with block numbers, timestamps, and transaction hashes.",
+      "Click 'Audit Trail' to see the complete history of every change to this parcel — with block numbers, timestamps, and transaction hashes.",
     position: "right",
   },
 ];

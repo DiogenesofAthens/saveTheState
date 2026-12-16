@@ -1,12 +1,14 @@
-# Sovereign District
+# Save the State
 
-> Blockchain-anchored land covenant registry for county government.
+> Prototype land covenant registry for county government, built to record each covenant on a public blockchain.
 
-## What Sovereign District Does
+## What Save the State Does
 
-Sovereign District is a proof-of-concept system for recording land covenants (use restrictions, easements, and deed conditions) on a public blockchain. Every covenant is an immutable on-chain transaction — tamper-proof and publicly verifiable without a central authority.
+Save the State is a proof-of-concept system for recording land covenants (use restrictions, easements, and deed conditions) on a public blockchain. It is built so that each covenant becomes an on-chain transaction that no one can alter and anyone can check, without a central authority.
 
-This targets county recorder offices that currently maintain covenant records in paper files or proprietary databases. Those systems are opaque, hard to query, and subject to loss or manipulation. Sovereign District makes the record permanent and public.
+In the live demo (https://save-the-state.vercel.app), records are kept in a database; the blockchain isn't connected.
+
+This targets county recorder offices that currently maintain covenant records in paper files or proprietary databases. Those systems are opaque, hard to query, and subject to loss or manipulation. Save the State is built to make the record permanent and public.
 
 ## How It Works
 
@@ -16,6 +18,8 @@ This targets county recorder offices that currently maintain covenant records in
 4. Anyone can verify a covenant by querying the contract directly on-chain
 5. A map interface shows all parcels color-coded by covenant status
 
+In the live demo, steps 2 and 4 don't run: covenants are saved only to the database.
+
 ## Architecture
 
 - `contracts/` — Solidity smart contract (`CovenantRegistry.sol`) compiled with Hardhat
@@ -24,9 +28,9 @@ This targets county recorder offices that currently maintain covenant records in
 
 ## Key Design Decisions
 
-- The word "blockchain" appears only once in the UI (in a tooltip). All user-facing copy uses "Secure Registry," "cryptographically secured," or "tamper-proof record" — language county staff can understand.
+- The word "blockchain" appears in only one place in the UI (a tooltip). The rest of the copy uses plain terms county staff can understand.
 - No end-user wallet required. The backend wallet signs all transactions, so county clerks don't need MetaMask.
-- SQLite is a queryable cache, not the source of truth. The chain is the source of truth.
+- SQLite is built to be a queryable cache, with the chain as the source of truth. In the live demo, SQLite is the only store.
 
 ## Status
 

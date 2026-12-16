@@ -157,7 +157,7 @@ const SEED_COVENANTS = [
 // Main
 // ---------------------------------------------------------------------------
 async function main() {
-  console.log("=== Sovereign District — Seed Script ===\n");
+  console.log("=== Save the State — Seed Script ===\n");
 
   const rpcUrl = process.env.HARDHAT_NODE_URL || "http://127.0.0.1:8545";
   const privateKey =
