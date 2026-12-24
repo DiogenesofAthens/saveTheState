@@ -38,7 +38,7 @@ const STEPS = [
     icon: Clock,
     title: "View the audit trail",
     description:
-      "Click 'Audit Trail' to see the complete history of every change to this parcel — with block numbers, timestamps, and transaction hashes.",
+      "Click 'Audit Trail' to see the complete history of every change to this parcel, with the date of each one.",
     position: "right",
   },
 ];

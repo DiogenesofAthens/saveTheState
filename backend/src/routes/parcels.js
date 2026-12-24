@@ -9,9 +9,9 @@ const router = Router();
 async function getSignerAddress() {
   try {
     const w = chain.getWallet();
-    return w ? await w.getAddress() : "0x0000000000000000000000000000000000000000";
+    return w ? await w.getAddress() : null;
   } catch {
-    return "0x0000000000000000000000000000000000000000";
+    return null;
   }
 }
 
@@ -443,7 +443,7 @@ router.get("/:apn/export.pdf", async (req, res, next) => {
     }
     doc.moveDown(0.5);
 
-    // The demo seeds on_chain=1 even with no chain, so check the live connection too.
+    // Needs both: the parcel was minted, and the chain is reachable now.
     const onChain = parcel.on_chain && chain.isConnected();
     const chainLabel = onChain ? "On-Chain Verified" : "Registry Record (off-chain)";
     const chainColor = onChain ? "#10B981" : GRAY;
@@ -531,8 +531,7 @@ router.get("/:apn/export.pdf", async (req, res, next) => {
         fmt(ev.block_timestamp, "short"),
         ev.block_number && `Block #${Number(ev.block_number).toLocaleString()}`,
         shortHash(ev.tx_hash) && `TX: ${shortHash(ev.tx_hash)}`,
-        ev.actor && ev.actor !== "0x0000000000000000000000000000000000000000"
-          && `By: ${ev.actor.slice(0, 8)}...${ev.actor.slice(-4)}`,
+        ev.actor && `By: ${ev.actor.startsWith("0x") ? shortHash(ev.actor) : ev.actor}`,
       ].filter(Boolean).join("  ·  ");
       doc.fillColor(GRAY).font("Helvetica").fontSize(8).text(evParts, L + 8, doc.y, { width: W - 8 });
       doc.moveDown(0.6);

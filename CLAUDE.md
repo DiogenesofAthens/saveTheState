@@ -71,7 +71,7 @@ Determined by fields on the summary parcel row: `flagged_count > 0` → amber `#
 
 ### "Blockchain" mention constraint
 
-The word "blockchain" appears exactly once in the UI — inside the `Navbar.jsx` info tooltip triggered by the `<Info>` icon. Do not add it anywhere else. All user-facing copy uses "Secure Registry", "cryptographically secured", or "tamper-proof record".
+The word "blockchain" appears exactly once in the UI — inside the `Navbar.jsx` info tooltip triggered by the `<Info>` icon. Do not add it anywhere else. User-facing copy says "Secure Registry". The live demo has no chain connected and keeps records in a database, so don't claim its records are "cryptographically secured", "tamper-proof" or on-chain, and never generate fake transaction hashes, block numbers or signer addresses.
 
 ## Key files
 

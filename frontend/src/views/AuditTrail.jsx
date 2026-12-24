@@ -257,8 +257,7 @@ export default function AuditTrail({ parcel, onBack, onClose }) {
       <div className="px-5 py-3 border-b border-gray-100 bg-gray-50 flex items-start gap-2 flex-shrink-0">
         <Shield size={13} className="text-[#4A6FA5] mt-0.5 flex-shrink-0" />
         <p className="text-xs text-gray-600 leading-relaxed">
-          In this demo, these entries are kept in a database, and the block numbers and
-          transaction hashes are sample values. This is the history for{" "}
+          In this demo, these entries are kept in a database. This is the history for{" "}
           <span className="font-medium">{parcel.address}</span>.
         </p>
       </div>

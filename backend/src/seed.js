@@ -166,7 +166,7 @@ async function main() {
 
   let provider, wallet, contract;
   let chainAvailable = false;
-  let signerAddress = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266";
+  let signerAddress = null; // stays null without a chain: nobody signed anything
 
   try {
     provider = new ethers.JsonRpcProvider(rpcUrl);
@@ -225,12 +225,9 @@ async function main() {
   }
   console.log(`Inserted ${PARCELS.length} parcels into database.`);
 
-  // Helper — generate a deterministic-looking fake tx hash for demo mode
-  function demoTxHash(seed) {
-    return "0x" + crypto.createHash("sha256").update(seed).digest("hex");
-  }
-
-  // 2a. Mint parcels on-chain (real) or insert demo audit events (SQLite-only)
+  // 2a. Mint parcels on-chain (real) or insert demo audit events (SQLite-only).
+  // Without a chain, block_number, tx_hash and actor stay null. Never make them up:
+  // the UI shows "Secured" and a block-explorer link for any row with a tx_hash.
   if (chainAvailable) {
     console.log("\nMinting parcels on-chain...");
     for (const p of PARCELS) {
@@ -262,26 +259,24 @@ async function main() {
     }
     console.log("\nAll parcels minted.\n");
   } else {
-    // Demo mode — synthesize realistic audit events so the UI shows a full history
+    // Demo mode — sample dates only, so the UI shows a history
     console.log("Generating demo audit events for parcels...");
     for (let i = 0; i < PARCELS.length; i++) {
       const p = PARCELS[i];
-      const fakeBlock = 1000000 + i * 3;
-      const fakeTx = demoTxHash(`mint:${p.apn}`);
       // Stagger mint timestamps over the past 12 months for realism
       const daysAgo = Math.floor(120 + (PARCELS.length - i) * 2.5);
       const ts = new Date(Date.now() - daysAgo * 24 * 3600 * 1000).toISOString();
 
       await db.run(
-        "UPDATE parcels SET on_chain=1, minted_at=?, minted_by=? WHERE apn=?",
-        [ts, signerAddress, p.apn]
+        "UPDATE parcels SET minted_at=? WHERE apn=?",
+        [ts, p.apn]
       );
       await db.run(
         `INSERT INTO audit_events
            (parcel_apn, event_type, block_number, tx_hash, block_timestamp, actor, details)
          VALUES (?, 'ParcelMinted', ?, ?, ?, ?, ?)
          ON CONFLICT DO NOTHING`,
-        [p.apn, fakeBlock, fakeTx, ts, signerAddress, JSON.stringify({ apn: p.apn })]
+        [p.apn, null, null, ts, null, JSON.stringify({ apn: p.apn })]
       );
       process.stdout.write("·");
     }
@@ -317,9 +312,6 @@ async function main() {
         process.stdout.write("✓");
       } catch (err) { console.error(`\nChain error for ${c.apn}:`, err.message); }
     } else {
-      // Demo mode — synthesize a plausible tx hash and block for the audit trail
-      txHash = demoTxHash(`covenant:${c.apn}:${c.type}:${c.text}`);
-      blockNumber = 1100000 + Math.floor(Math.random() * 5000);
       process.stdout.write("·");
     }
 
