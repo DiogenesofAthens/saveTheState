@@ -10,8 +10,23 @@
     "deploy:baseSepolia": "hardhat run scripts/deploy.js --network baseSepolia"
   },
   "devDependencies": {
-    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.1.0",
     "dotenv": "^16.4.5",
+    "ethers": "^6.11.1",
     "hardhat": "^2.22.3"
+  },
+  "overrides": {
+    "@sentry/node": {
+      "cookie": "^0.7.2"
+    },
+    "solc": {
+      "tmp": "^0.2.7"
+    },
+    "mocha": {
+      "diff": "^8.0.3",
+      "glob": "^15.0.10",
+      "minimatch": "^11.0.8",
+      "serialize-javascript": "^7.1.6"
+    }
   }
 }

@@ -1,4 +1,4 @@
-require("@nomicfoundation/hardhat-toolbox");
+require("@nomicfoundation/hardhat-ethers");
 require("dotenv").config({ path: "../backend/.env" });
 
 /** @type import('hardhat/config').HardhatUserConfig */
