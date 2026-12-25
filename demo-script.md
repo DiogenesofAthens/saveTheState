@@ -11,6 +11,7 @@
 - Open the URL in Chrome, full-screen
 - No login needed, no wallet, nothing to install
 - The **Demo Mode** toggle is in the top-right — leave it **off** for a natural walkthrough; flip it **on** if you want the guided step cards
+- This is a prototype: records are kept in a database and the blockchain isn't connected. Covenants added during a demo are temporary and can disappear when the server restarts
 
 ---
 
@@ -18,11 +19,11 @@
 
 **What they see:** Deep navy header, map of Marin County covered in colored dots.
 
-> "This is the Parcel Covenant Registry for Marin County. Every dot on this map is a parcel. Blue means there are active covenants on record. Amber means something has been flagged for administrative review."
+> "This is a prototype Parcel Covenant Registry, shown with sample Marin County parcels. Every dot on this map is a parcel. Blue means there are active covenants on record. Amber means something has been flagged for administrative review."
 
 **Click:** The `ⓘ` icon in the top-right header.
 
-> "The records in this system are cryptographically secured — once something is written, not even the county can alter it. That's what gives this its legal weight."
+> "The registry is built to record each covenant on a public blockchain, so once something is written, not even the county can alter it. In this demo, the records are in a database; the blockchain isn't connected."
 
 **Click anywhere** to close the tooltip.
 
@@ -68,11 +69,11 @@
 
 Point at the stat boxes.
 
-> "Three active covenants, zero flagged. Let's look at one of those covenants."
+> "One active covenant, zero flagged. Let's look at it."
 
-**Scroll down** in the right panel to see the covenant cards. Each card shows the covenant type, a legal summary, date, and a hash.
+**Scroll down** in the right panel to see the covenant card. Each card shows the covenant type, a legal summary, date, and a hash.
 
-> "Each covenant has a permanent cryptographic fingerprint — that hash at the bottom. If anyone tries to tamper with the record later, the hash won't match."
+> "Each covenant has a cryptographic fingerprint — that hash at the bottom. If the text is changed later, the fingerprint no longer matches."
 
 **Close** the panel by clicking the `×` in the panel's top-right corner.
 
@@ -96,19 +97,19 @@ Point at the stat boxes.
 
 ---
 
-## Scene 6 — Add a Covenant (2 min)
+## Scene 6 — Submit, Approve and Record a Covenant (2 min)
 
 Stay on any open parcel panel (or click any dot to open one).
 
-**Click:** The **"Add Covenant" button** — dark navy, top-right of the Covenant Records section, with a `+` icon.
+**Click:** The **"Submit Covenant" button** — dark navy, top-right of the Covenant Records section, with a `+` icon.
 
-**What they see:** A modal dialog slides up over a blurred background. Header shows "Record New Covenant" with the APN and address.
+**What they see:** A dialog opens over a blurred background. Header shows "Covenant Intake Review" with the APN and address. The submission form is on the left; the review queue is on the right.
 
-> "This is where a county clerk or authorized staff member would record a new covenant."
+> "This is where a department submits a covenant, and where a county clerk reviews and records it."
 
 **Click** the **"Covenant Type" dropdown** and select **"Conservation Easement"** (or any type).
 
-> "We have the standard Marin County covenant types pre-loaded — density floors, transit corridor restrictions, water rights, easements."
+> "We have five common covenant types pre-loaded — density floors, transit corridor restrictions, water rights, easements."
 
 **Click** the **large text area** labeled "Plain-English Summary" and type:
 
@@ -116,17 +117,21 @@ Stay on any open parcel panel (or click any dot to open one).
 
 > "Staff writes it in plain language. No legal Latin required."
 
-Optionally **click** the Legal Reference field and type: `CA Water Code §1600`
+Optionally **click** the Legal Reference field and type: `CA Fish & Game Code §1600`
 
-Point at the **blue notice box** at the bottom of the form.
+Optionally attach the source document. The server keeps its name, size and fingerprint.
 
-> "This is the key part — once you click Record, that's it. The original entry is permanent. Deactivation is possible if a covenant lapses, but the original record stays in the audit trail forever."
+**Click:** **"Submit for Clerk Review"** (bottom of the form). The submission appears in the Review Queue on the right.
 
-**Click:** **"Record to Secure Registry"** (large dark navy button, full width, bottom of modal). It will spin briefly.
+**Click:** the green **"Approve"** button in the Clerk Review card.
 
-**What they see:** Green checkmark screen showing Transaction Hash, Block Number, Record Hash, and timestamp.
+> "This is the key part — nothing is recorded until a clerk approves it. The registry is designed so the original entry is then permanent. Deactivation is possible if a covenant lapses, but the original record stays in the audit trail."
 
-> "Done. That record is now anchored. The transaction hash is the proof — it ties this covenant to a specific block in the public record. Anyone can verify it independently."
+**Click:** **"Record to Secure Registry"** (dark navy button below Approve and Reject). It will spin briefly.
+
+**What they see:** Green checkmark screen, "Submission Recorded," showing the Document Hash and the time it was recorded. It says that in this demo the record is kept in a database.
+
+> "Done. That covenant is in the registry. The document hash is its fingerprint. With the blockchain connected, this screen would also show a transaction hash that anyone could verify independently."
 
 **Click:** **"View Updated Record"** to dismiss the modal. The new covenant now appears at the top of the parcel's covenant list.
 
@@ -138,19 +143,19 @@ Still on the same parcel panel.
 
 **Click:** **"View Audit Trail"** — the full-width button at the very bottom of the panel, with a clock icon and "Full history" label on the right.
 
-**What they see:** Panel header changes to "Audit Trail." In the top-right of the header, next to the close button, there is a small **"Export PDF"** button (download icon). Below the header: a blue shield notice reads *"In this demo, these entries are kept in a database, and the block numbers and transaction hashes are sample values."* Below that, a vertical timeline.
+**What they see:** Panel header changes to "Audit Trail." In the top-right of the header, next to the close button, there is a small **"Export PDF"** button (download icon). Below the header: a blue shield notice reads *"In this demo, these entries are kept in a database. This is the history for [address]."* Below that, a vertical timeline, newest first.
 
-> "This is the complete, uneditable history of this parcel — going back to when it was first registered. Every covenant added, every deactivation, block number and timestamp for each."
+> "This is the complete history of this parcel — going back to when it was first registered. Every submission, approval, covenant added and deactivation, with a timestamp for each."
 
 Point at the timeline entries.
 
-> "Parcel Registered at block 1. Conservation Easement added just now. This is what you'd hand to a title company, an attorney, or a court. It's the authoritative record."
+> "Parcel Registered at the bottom. Conservation Easement submitted, approved and added just now. In production, this is what you'd hand to a title company or an attorney."
 
 **Click:** **"Export PDF"** (top-right of the Audit Trail header).
 
-**What they see:** A PDF downloads immediately. Open it. It has a branded navy header — "Save the State / Parcel Covenant Registry" — the APN and address, its record status ("Registry Record (off-chain)" in this demo), every covenant with its hash and block reference, the full audit trail, and a footer noting it is a prototype built to record covenants on a public blockchain.
+**What they see:** A PDF downloads immediately. Open it. It has a branded navy header — "Save the State / Parcel Covenant Registry" — the APN and address, its record status ("Registry Record (off-chain)" in this demo), every covenant with its hash, the full audit trail, and a footer noting it is a prototype built to record covenants on a public blockchain.
 
-> "This is the artifact you hand to a title company or an attorney. Generated directly from the registry — no copy-paste, no manual formatting, no chance of error."
+> "This is the kind of document you'd hand to a title company or an attorney. Generated directly from the registry — no copy-paste, no manual formatting."
 
 **Click** the `←` back arrow to return to the parcel detail.
 
@@ -160,7 +165,7 @@ Point at the timeline entries.
 
 **Click** the `×` to close the parcel panel. Map returns to full view.
 
-> "The map updates in real time. If we'd added that covenant to a parcel that had none before, its dot would now be blue. Every clerk in the county is looking at the same live map."
+> "The map updates as soon as a covenant is recorded. If we'd added that covenant to a parcel that had none before, its dot would now be blue. In production, every clerk in the county would work from the same map."
 
 Optional — **flip on Demo Mode** in the top-right toggle to show the guided step cards, if anyone wants to explore on their own afterward.
 
@@ -170,10 +175,10 @@ Optional — **flip on Demo Mode** in the top-right toggle to show the guided st
 
 | Question | Answer |
 |---|---|
-| "Who can add covenants?" | Right now the backend signs with a deployer key — production would use role-based auth tied to county SSO |
-| "What if we need to remove a covenant?" | Deactivation removes it from active display but the original entry is permanently in the audit trail |
+| "Who can add covenants?" | In this demo, anyone; there is no login. Production would use role-based auth tied to county SSO |
+| "What if we need to remove a covenant?" | Deactivation removes it from active display but the original entry stays in the audit trail |
 | "Can we filter by covenant type or owner type?" | Yes — the Browse All panel has filter chips for covenant type, owner type, flagged status, and has-covenants |
 | "Can we get a record to send to a title company?" | Yes — Export PDF from the Audit Trail panel generates a formatted document with all covenants and the full audit history |
-| "Does this replace our existing database?" | No — it sits on top. SQLite caches everything; the chain is the verification layer |
-| "What does it cost to record?" | On Base Sepolia testnet, effectively zero. Production gas fees on Base L2 are fractions of a cent |
-| "Is the data public?" | The registry is public-read, write-restricted. Same model as a county recorder's office |
+| "Does this replace our existing database?" | No — it's designed to sit on top, with the blockchain as the verification layer. In this demo, only the database is running |
+| "What does it cost to record?" | Nothing in this demo, because the blockchain isn't connected. It's built for Base, where a transaction typically costs a few cents or less |
+| "Is the data public?" | It's designed to be public-read, write-restricted, the same model as a county recorder's office. This demo doesn't restrict writes yet |
