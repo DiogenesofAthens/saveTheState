@@ -192,23 +192,22 @@ The right-side panel shows all recorded covenants for the selected parcel. Each 
 - The date recorded and a cryptographic fingerprint
 - "Under Review" badge for flagged items
 
-### Step 4 — Add a New Covenant
+### Step 4 — Submit, Approve and Record a Covenant
 
-Click the **"Add Covenant"** button in the parcel panel. Fill in:
-1. **Covenant Type** — select from the dropdown
-2. **Plain-English Summary** — describe the obligation in plain language
-3. **Legal Reference** — optional statutory citation
+Click the **"Submit Covenant"** button in the parcel panel. The submission form is on the left and the review queue is on the right.
 
-Click **"Record to Secure Registry"**. The system will show a loading indicator while the record is being secured, then display the transaction hash and confirmation details.
+1. **Submit.** Choose a **Covenant Type** and write a **Plain-English Summary**. The **Legal Reference** and the attached document are optional. Click **"Submit for Clerk Review"**.
+2. **Review.** The submission appears in the review queue. Acting as the clerk, click **"Approve"** or **"Reject"**.
+3. **Record.** Once it's approved, click **"Record to Secure Registry"**. The confirmation shows the document's fingerprint and the time it was recorded. When a blockchain is connected, it also shows the transaction hash and block number.
 
 ### Step 5 — Examine the Audit Trail
 
-Click **"View Audit Trail"** at the bottom of the parcel panel. This screen shows every change ever made to this parcel in reverse chronological order:
-- When the parcel was first registered (with timestamp and block number)
-- Each covenant that was added (with the recording address)
-- Any covenants that were deactivated
+Click **"View Audit Trail"** at the bottom of the parcel panel. This screen shows the parcel's history, newest first:
+- When the parcel was registered
+- Each submission, and whether it was approved or rejected
+- Each covenant that was recorded or deactivated
 
-This timeline is sourced directly from the cryptographic record and cannot be altered by any party.
+When a blockchain is connected, registrations and covenants also show a block number and the address that recorded them. Those entries come from the contract's event log, which can't be edited afterward. In the live demo, the whole timeline is kept in a database, so it doesn't have that protection.
 
 ---
 
@@ -241,7 +240,12 @@ The API server runs on `http://localhost:3001`. All endpoints return JSON.
 | GET | `/api/parcels` | List all 50 parcels with covenant counts |
 | GET | `/api/parcels/:apn` | Full parcel record with all covenants |
 | GET | `/api/parcels/search?q=` | Search by APN, address, or covenant type |
-| POST | `/api/parcels/:apn/covenant` | Record a new covenant |
+| GET | `/api/parcels/:apn/submissions` | List a parcel's covenant submissions |
+| POST | `/api/parcels/:apn/submissions` | Submit a covenant for review |
+| POST | `/api/parcels/:apn/submissions/:id/review` | Approve or reject a submission |
+| POST | `/api/parcels/:apn/submissions/:id/record` | Record an approved submission |
+| GET | `/api/parcels/:apn/export.pdf` | Download a parcel's record as a PDF |
+| POST | `/api/parcels/:apn/covenant` | Record a covenant directly, without review |
 | GET | `/api/audit/:apn` | Full audit trail for a parcel |
 | GET | `/api/health` | System status and connectivity check |
 
@@ -259,7 +263,7 @@ No. The map tiles load from OpenStreetMap (an open public service) and Google Fo
 Every covenant is run through a mathematical function that produces a unique fingerprint (hash). If anyone tries to alter the record — even by one character — the fingerprint changes, immediately revealing the tampering. The system is also built to record it on a blockchain, which no single party controls.
 
 **Q: Can a covenant be deleted?**
-No. This is the core value proposition. Covenants can be *deactivated* (marked as no longer in force), but the original record — including who recorded it and when — is permanently preserved in the audit trail. This creates an unalterable chain of custody.
+No. This is the core value proposition. Covenants can be *deactivated* (marked as no longer in force), but the original record — including who recorded it and when — stays in the audit trail. On a connected blockchain, that history can't be changed; in the live demo, it's kept in a database.
 
 **Q: Who can add covenants in this system?**
 In this prototype, the registry owner account (the county) can add covenants from the web interface. The smart contract supports a granular authorization system where specific addresses can be granted or revoked recording privileges.
