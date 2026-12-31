@@ -20,5 +20,10 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.0"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "^8.23.4"
+    }
   }
 }
